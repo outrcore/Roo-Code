@@ -23,6 +23,7 @@ import {
 	mainlandZAiModels,
 	fireworksModels,
 	basetenModels,
+	outrcoreModels,
 	qwenCodeModels,
 	litellmDefaultModelInfo,
 	lMStudioDefaultModelInfo,
@@ -177,6 +178,11 @@ function getSelectedModel({
 		case "baseten": {
 			const id = apiConfiguration.apiModelId ?? defaultModelId
 			const info = basetenModels[id as keyof typeof basetenModels]
+			return { id, info }
+		}
+		case "outrcore": {
+			const id = apiConfiguration.apiModelId ?? defaultModelId
+			const info = outrcoreModels[id as keyof typeof outrcoreModels]
 			return { id, info }
 		}
 		case "bedrock": {

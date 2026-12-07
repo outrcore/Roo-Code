@@ -277,6 +277,7 @@ export const SECRET_STATE_KEYS = [
 	"fireworksApiKey",
 	"vercelAiGatewayApiKey",
 	"basetenApiKey",
+	"outrcoreApiKey",
 ] as const
 
 // Global secrets that are part of GlobalSettings (not ProviderSettings)

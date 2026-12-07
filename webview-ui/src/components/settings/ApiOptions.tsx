@@ -68,6 +68,7 @@ import {
 import {
 	Anthropic,
 	Baseten,
+	OutrCore,
 	Bedrock,
 	DeepSeek,
 	Gemini,
@@ -558,6 +559,14 @@ const ApiOptions = ({
 
 					{selectedProvider === "baseten" && (
 						<Baseten
+							apiConfiguration={apiConfiguration}
+							setApiConfigurationField={setApiConfigurationField}
+							simplifySettings={fromWelcomeView}
+						/>
+					)}
+
+					{selectedProvider === "outrcore" && (
+						<OutrCore
 							apiConfiguration={apiConfiguration}
 							setApiConfigurationField={setApiConfigurationField}
 							simplifySettings={fromWelcomeView}

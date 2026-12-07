@@ -13,6 +13,7 @@ import {
 	moonshotModels,
 	openAiCodexModels,
 	openAiNativeModels,
+	outrcoreModels,
 	qwenCodeModels,
 	sambaNovaModels,
 	vertexModels,
@@ -105,6 +106,7 @@ export const providerNames = [
 	"anthropic",
 	"bedrock",
 	"baseten",
+	"outrcore",
 	"deepseek",
 	"fireworks",
 	"gemini",
@@ -381,6 +383,10 @@ const basetenSchema = apiModelIdProviderModelSchema.extend({
 	basetenApiKey: z.string().optional(),
 })
 
+const outrcoreSchema = apiModelIdProviderModelSchema.extend({
+	outrcoreApiKey: z.string().optional(),
+})
+
 const defaultSchema = z.object({
 	apiProvider: z.undefined(),
 })
@@ -408,6 +414,7 @@ export const providerSettingsSchemaDiscriminated = z.discriminatedUnion("apiProv
 	fakeAiSchema.merge(z.object({ apiProvider: z.literal("fake-ai") })),
 	xaiSchema.merge(z.object({ apiProvider: z.literal("xai") })),
 	basetenSchema.merge(z.object({ apiProvider: z.literal("baseten") })),
+	outrcoreSchema.merge(z.object({ apiProvider: z.literal("outrcore") })),
 	litellmSchema.merge(z.object({ apiProvider: z.literal("litellm") })),
 	sambaNovaSchema.merge(z.object({ apiProvider: z.literal("sambanova") })),
 	zaiSchema.merge(z.object({ apiProvider: z.literal("zai") })),
@@ -441,6 +448,7 @@ export const providerSettingsSchema = z.object({
 	...fakeAiSchema.shape,
 	...xaiSchema.shape,
 	...basetenSchema.shape,
+	...outrcoreSchema.shape,
 	...litellmSchema.shape,
 	...sambaNovaSchema.shape,
 	...zaiSchema.shape,
@@ -516,6 +524,7 @@ export const modelIdKeysByProvider: Record<TypicalProvider, ModelIdKey> = {
 	unbound: "unboundModelId",
 	xai: "apiModelId",
 	baseten: "apiModelId",
+	outrcore: "apiModelId",
 	litellm: "litellmModelId",
 	sambanova: "apiModelId",
 	zai: "apiModelId",
@@ -624,6 +633,7 @@ export const MODELS_BY_PROVIDER: Record<
 	xai: { id: "xai", label: "xAI (Grok)", models: Object.keys(xaiModels) },
 	zai: { id: "zai", label: "Z.ai", models: Object.keys(internationalZAiModels) },
 	baseten: { id: "baseten", label: "Baseten", models: Object.keys(basetenModels) },
+	outrcore: { id: "outrcore", label: "OutrCore", models: Object.keys(outrcoreModels) },
 
 	// Dynamic providers; models pulled from remote APIs.
 	poe: { id: "poe", label: "Poe", models: [] },

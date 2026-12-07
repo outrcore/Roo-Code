@@ -24,6 +24,7 @@ export * from "./xai.js"
 export * from "./vercel-ai-gateway.js"
 export * from "./zai.js"
 export * from "./minimax.js"
+export * from "./outrcore.js"
 
 import { anthropicDefaultModelId } from "./anthropic.js"
 import { basetenDefaultModelId } from "./baseten.js"
@@ -47,6 +48,7 @@ import { xaiDefaultModelId } from "./xai.js"
 import { vercelAiGatewayDefaultModelId } from "./vercel-ai-gateway.js"
 import { internationalZAiDefaultModelId, mainlandZAiDefaultModelId } from "./zai.js"
 import { minimaxDefaultModelId } from "./minimax.js"
+import { outrcoreDefaultModelId } from "./outrcore.js"
 
 // Import the ProviderName type from provider-settings to avoid duplication
 import type { ProviderName } from "../provider-settings.js"
@@ -71,6 +73,8 @@ export function getProviderDefaultModelId(
 			return xaiDefaultModelId
 		case "baseten":
 			return basetenDefaultModelId
+		case "outrcore":
+			return outrcoreDefaultModelId
 		case "bedrock":
 			return bedrockDefaultModelId
 		case "vertex":
